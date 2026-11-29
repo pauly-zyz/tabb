@@ -80,11 +80,6 @@ const BANNER_HTML = `<!doctype html><html><head><style>${BASE_CSS}
 .l1 { white-space:nowrap; font-family: Grotesk; font-weight:700; font-size: 58px; color:#fff; letter-spacing:-1.5px; line-height:1.02; }
 .l2 { white-space:nowrap; font-family: Grotesk; font-weight:700; font-size: 58px; letter-spacing:-1.5px; line-height:1.02; }
 .sub { font-family: Inter; font-weight:500; font-size: 25px; color:#a1a1aa; letter-spacing:.2px; }
-.chips { display:flex; gap:12px; margin-top:6px; }
-.chip { font-family: Inter; font-weight:600; font-size:19px; color:#ddd6fe; padding:8px 18px; border-radius:999px;
-  border:1px solid rgba(167,139,250,.45); background: rgba(139,92,246,.12); }
-.chip.c { color:#a5f3fc; border-color: rgba(34,211,238,.4); background: rgba(34,211,238,.08); }
-.dot { display:inline-block; width:10px; height:10px; border-radius:50%; background:#22d3ee; margin-right:9px; vertical-align:middle; box-shadow: 0 0 12px #22d3ee; }
 .edge { position:absolute; inset:0; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); }
 </style></head><body><div class="stage">
   <div class="grid"></div>
@@ -98,7 +93,6 @@ const BANNER_HTML = `<!doctype html><html><head><style>${BASE_CSS}
       <div class="l1">Put it on the tab.</div>
       <div class="l2 shine sl">Your yield pays it back.</div>
       <div class="sub">Revenue-backed credit for AI agents</div>
-      <div class="chips"><span class="chip"><span class="dot"></span>Robinhood Chain</span><span class="chip c"><span class="dot"></span>Elysium</span></div>
     </div>
   </div>
   <div class="edge"></div>
@@ -112,7 +106,6 @@ window.render = (t) => {
   document.querySelector(".sl").style.backgroundPosition = pos;
   document.querySelector(".wb").style.backgroundPosition = pos;
   document.querySelector(".spin").style.transform = \`rotate(\${t*360}deg)\`;
-  document.querySelectorAll(".dot").forEach((d, i) => d.style.opacity = (0.55 + 0.45*Math.abs(Math.sin(a + i))).toFixed(3));
 };
 </script></body></html>`;
 
