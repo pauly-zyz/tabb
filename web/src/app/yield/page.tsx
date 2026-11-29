@@ -202,7 +202,7 @@ function YieldApp() {
             key={k}
             type="button"
             onClick={() => setWhich(k)}
-            className={`rounded-xl border px-3 py-3 text-left text-sm ${which === k ? "border-tab-400 bg-tab-400/10" : "border-ink-600 bg-ink-900"}`}
+            className={`rounded-xl border px-3 py-3 text-left text-sm ${which === k ? "border-tab-400/70 bg-tab-500/10" : "border-white/10 bg-ink-900"}`}
           >
             <div className="font-semibold">{k === "share" ? "USDG vault shares" : "Stock-dividend YT"}</div>
             <div className="text-xs text-zinc-400">

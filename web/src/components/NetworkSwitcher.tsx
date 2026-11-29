@@ -12,11 +12,11 @@ export function NetworkSwitcher() {
         aria-label="Network"
         value={activeChain.id}
         onChange={(e) => selectNetwork(Number(e.target.value))}
-        className="h-[38px] cursor-pointer rounded-xl border border-ink-600 bg-ink-800 px-2 text-sm text-zinc-200 hover:bg-ink-700"
+        className="h-[38px] cursor-pointer rounded-xl border border-white/10 bg-white/[0.04] px-2.5 text-sm text-zinc-200 outline-none transition hover:border-tab-400/40 focus:border-tab-400/70"
       >
         {SELECTABLE.map((c) => (
           <option key={c.id} value={c.id}>
-            {c.name}
+            {c.name.replace(/ Chain$/, "")}
           </option>
         ))}
       </select>
