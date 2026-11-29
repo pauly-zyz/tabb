@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { ConnectButton } from "./ConnectButton";
 import { NetworkSwitcher } from "./NetworkSwitcher";
 import { Logo } from "./Logo";
+import { XLink } from "./XLink";
 
 const LINKS = [
   { href: "/lend/", label: "Lend", icon: "◎" },
@@ -40,6 +41,7 @@ export function Nav() {
             ))}
           </nav>
           <div className="flex items-center gap-2">
+            <XLink className="hidden sm:grid" />
             <NetworkSwitcher />
             <ConnectButton />
           </div>

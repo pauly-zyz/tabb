@@ -96,3 +96,6 @@ export function selectNetwork(chainId: number) {
   }
   window.location.reload();
 }
+
+/** Official social links. */
+export const SOCIAL = { x: "https://x.com/Tabbcredit", xHandle: "@Tabbcredit" } as const;

@@ -6,11 +6,32 @@ import "@fontsource/space-grotesk/700.css";
 import "./globals.css";
 import { Providers } from "./providers";
 import { Nav } from "@/components/Nav";
+import { XLink } from "@/components/XLink";
+
+const SITE_URL = "https://www.tabbcredit.com";
+const DESCRIPTION =
+  "Revenue-backed credit for AI agents on Robinhood Chain and Elysium. Small tabs backed by stake, repaid automatically from income.";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Tabb — Put it on the tab. Your yield pays it back.",
-  description:
-    "Revenue-backed credit for AI agents on Robinhood Chain and Elysium. Small tabs backed by stake, repaid automatically from income.",
+  openGraph: {
+    type: "website",
+    url: SITE_URL,
+    siteName: "Tabb",
+    title: "Tabb — Put it on the tab. Your yield pays it back.",
+    description: DESCRIPTION,
+    images: [{ url: "/og-banner.png", width: 1500, height: 500, alt: "Tabb — revenue-backed credit for AI agents" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: "@Tabbcredit",
+    creator: "@Tabbcredit",
+    title: "Tabb — Put it on the tab. Your yield pays it back.",
+    description: DESCRIPTION,
+    images: ["/og-banner.png"],
+  },
+  description: DESCRIPTION,
 };
 
 export const viewport: Viewport = { themeColor: "#06050c", width: "device-width", initialScale: 1 };
@@ -23,7 +44,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Nav />
           <main className="mx-auto max-w-6xl px-4 pb-32 pt-6 lg:pb-16">{children}</main>
           <footer className="mx-auto hidden max-w-6xl items-center justify-between border-t border-white/[0.06] px-4 py-8 text-xs text-zinc-600 lg:flex">
-            <span>Tabb · revenue-backed credit for AI agents</span>
+            <span className="flex items-center gap-3">
+              <span>Tabb · revenue-backed credit for AI agents</span>
+              <XLink label />
+            </span>
             <span>Internal security review only — not an independent audit. Experimental software, not financial advice.</span>
           </footer>
         </Providers>
