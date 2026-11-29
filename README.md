@@ -101,6 +101,11 @@ Output goes to `contracts/deployments/<chainId>.json`; copy it into `config/addr
 
 ## Frontend / Vercel
 
+Production: **https://www.tabbcredit.com** (apex `tabbcredit.com` redirects to `www`). Same-origin RPC proxies:
+`https://www.tabbcredit.com/rpc/mainnet` (Robinhood Chain) and `https://www.tabbcredit.com/rpc/elysium` (Elysium) —
+usable as the wallet RPC on networks that block the official endpoints.
+
+
 The web app is a static export (`web/out`). Vercel: either set **Root Directory = `web`** (framework auto-detected), or
 keep the repo root — `vercel.json` builds `web/` and serves `web/out`.
 

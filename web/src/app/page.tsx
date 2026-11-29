@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { NetworkBanner } from "@/components/NetworkBanner";
+import { XLink } from "@/components/XLink";
 import { LogoMark } from "@/components/Logo";
 import { usePoolStats } from "@/lib/hooks";
 import { fmtUsdg, fmtWadPct } from "@/lib/format";
@@ -76,6 +77,7 @@ export default function Home() {
               >
                 Lend {STABLE}
               </Link>
+              <XLink label className="!h-auto py-3.5" />
             </div>
             <div className="mt-8 flex flex-wrap items-center gap-2 text-xs text-zinc-500">
               <span>Networks</span>
