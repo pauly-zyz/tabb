@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 import { isAddress } from "viem";
-import { useAccount, useReadContracts, useSwitchChain } from "wagmi";
+import { useAccount, useReadContract, useReadContracts, useSwitchChain } from "wagmi";
+import { agentRiskConfigAbi } from "@/abi";
+import { fmtUsdg, parseUsdg } from "@/lib/format";
 import { activeChain } from "@/lib/chains";
 import { NetworkBanner } from "@/components/NetworkBanner";
 import { Button, Card, Input, Notice, Row, SectionTitle, TxStatus } from "@/components/ui";
@@ -115,6 +117,7 @@ export default function AdminPage() {
             ))}
           </Card>
           <PayeeCard />
+          <RiskParamsCard />
           <PauseCard paused={paused !== 0n} />
         </>
       )}
@@ -231,6 +234,74 @@ function PauseCard({ paused }: { paused: boolean }) {
         }
       >
         {paused ? "Unpause" : "Pause new tabs & draws"}
+      </Button>
+      <TxStatus status={tx.status} error={tx.error} />
+    </Card>
+  );
+}
+
+function RiskParamsCard() {
+  const tx = useTx();
+  const { data: params } = useReadContract({
+    address: A.riskConfig,
+    abi: agentRiskConfigAbi,
+    functionName: "params",
+    query: { enabled: deployed },
+  });
+  const [stakeStr, setStakeStr] = useState("");
+  const [debtStr, setDebtStr] = useState("");
+  const newStake = parseUsdg(stakeStr);
+  const newDebt = parseUsdg(debtStr);
+  const p = params;
+  const finalStake = newStake ?? p?.minStake;
+  const finalDebt = newDebt ?? p?.minDebt;
+  const valid =
+    !!p &&
+    (newStake !== undefined || newDebt !== undefined) &&
+    !!finalStake &&
+    finalStake > 0n &&
+    finalDebt !== undefined &&
+    finalDebt <= p.maxPerAgent;
+  // with tier-0 leverage 1x a new agent can borrow at most its stake: warn when the minimum debt exceeds the minimum stake
+  const debtAboveStake = finalStake !== undefined && finalDebt !== undefined && finalDebt > finalStake;
+  return (
+    <Card className="space-y-3">
+      <h3 className="font-semibold">Agent risk parameters</h3>
+      <p className="text-sm text-zinc-400">
+        Minimum owner stake to open a tab, and minimum debt per draw. All other parameters stay unchanged.
+      </p>
+      <div className="rounded-xl bg-white/[0.03] p-3 text-sm">
+        <Row k="Current min stake" v={p ? `${fmtUsdg(p.minStake)} ${STABLE}` : "—"} />
+        <Row k="Current min debt" v={p ? `${fmtUsdg(p.minDebt)} ${STABLE}` : "—"} />
+        <Row k="Starting limit (tier 0)" v={p ? `min(stake × 1, ${fmtUsdg(p.baseLimit)}) ${STABLE}` : "—"} />
+      </div>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <Input label="New min stake" placeholder="5" inputMode="decimal" value={stakeStr} onChange={(e) => setStakeStr(e.target.value)} suffix={STABLE} />
+        <Input label="New min debt" placeholder="1" inputMode="decimal" value={debtStr} onChange={(e) => setDebtStr(e.target.value)} suffix={STABLE} />
+      </div>
+      {debtAboveStake && (
+        <Notice tone="warn">
+          Min debt is above min stake: an agent staking only the minimum could not draw anything (its limit equals its
+          stake). Lower the min debt too.
+        </Notice>
+      )}
+      <Button
+        disabled={!valid || tx.busy}
+        onClick={() =>
+          p &&
+          tx.send(
+            {
+              address: A.riskConfig,
+              abi: agentRiskConfigAbi,
+              functionName: "setParams",
+              args: [{ ...p, minStake: finalStake!, minDebt: finalDebt! }],
+              chainId: activeChain.id,
+            },
+            "Update parameters",
+          )
+        }
+      >
+        Save parameters
       </Button>
       <TxStatus status={tx.status} error={tx.error} />
     </Card>
