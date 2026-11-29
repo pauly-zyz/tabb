@@ -25,8 +25,15 @@ export function ConnectButton() {
     return (
       <div className="flex flex-wrap justify-end gap-2">
         {list.map((c) => (
-          <Button key={c.uid} onClick={() => connect({ connector: c })} disabled={isPending} className="!min-h-[38px] !py-1.5">
-            {c.id === "injected" ? "Connect wallet" : c.name}
+          <Button key={c.uid} onClick={() => connect({ connector: c })} disabled={isPending} className="!min-h-[38px] whitespace-nowrap !px-3 !py-1.5">
+            {c.id === "injected" ? (
+              <>
+                <span className="sm:hidden">Connect</span>
+                <span className="hidden sm:inline">Connect wallet</span>
+              </>
+            ) : (
+              c.name
+            )}
           </Button>
         ))}
       </div>
@@ -34,7 +41,7 @@ export function ConnectButton() {
   }
   if (chainId !== activeChain.id) {
     return (
-      <Button variant="danger" className="!min-h-[38px] !py-1.5" onClick={() => switchChain({ chainId: activeChain.id })}>
+      <Button variant="danger" className="!min-h-[38px] whitespace-nowrap !px-3 !py-1.5" onClick={() => switchChain({ chainId: activeChain.id })}>
         Switch to {activeChain.name}
       </Button>
     );

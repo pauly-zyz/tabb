@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ConnectButton } from "./ConnectButton";
 import { NetworkSwitcher } from "./NetworkSwitcher";
+import { Logo } from "./Logo";
 
 const LINKS = [
   { href: "/lend/", label: "Lend", icon: "◎" },
@@ -18,18 +19,21 @@ export function Nav() {
   const active = (href: string) => path === href || path === href.slice(0, -1);
   return (
     <>
-      <header className="sticky top-0 z-30 border-b border-ink-800 bg-ink-950/85 backdrop-blur">
-        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 px-4">
-          <Link href="/" className="flex items-center gap-2 font-semibold">
-            <span className="grid h-7 w-7 place-items-center rounded-lg bg-tab-400 text-sm font-black text-ink-950">t</span>
-            <span className="text-lg tracking-tight">tabb</span>
+      <header className="sticky top-0 z-30 border-b border-white/[0.06] bg-ink-950/70 backdrop-blur-xl">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4">
+          <Link href="/" aria-label="Tabb home" className="shrink-0">
+            <Logo />
           </Link>
-          <nav className="hidden gap-1 md:flex">
+          <nav className="hidden items-center gap-1 rounded-full border border-white/[0.06] bg-white/[0.03] p-1 lg:flex">
             {LINKS.map((l) => (
               <Link
                 key={l.href}
                 href={l.href}
-                className={`rounded-lg px-3 py-1.5 text-sm ${active(l.href) ? "bg-ink-800 text-white" : "text-zinc-400 hover:text-white"}`}
+                className={`rounded-full px-3.5 py-1.5 text-sm transition ${
+                  active(l.href)
+                    ? "bg-gradient-to-r from-tab-600/80 to-aqua-500/60 text-white shadow-glow"
+                    : "text-zinc-400 hover:text-white"
+                }`}
               >
                 {l.label}
               </Link>
@@ -41,15 +45,23 @@ export function Nav() {
           </div>
         </div>
       </header>
-      <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-ink-800 bg-ink-950/95 backdrop-blur md:hidden">
+      <nav className="fixed inset-x-3 bottom-3 z-30 rounded-2xl border border-white/10 bg-ink-900/85 shadow-card backdrop-blur-xl lg:hidden">
         <div className="mx-auto grid max-w-lg grid-cols-5">
           {LINKS.map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              className={`flex flex-col items-center gap-0.5 py-2 text-[11px] ${active(l.href) ? "text-tab-400" : "text-zinc-500"}`}
+              className={`flex flex-col items-center gap-0.5 py-2.5 text-[11px] transition ${
+                active(l.href) ? "text-tab-300" : "text-zinc-500 hover:text-zinc-300"
+              }`}
             >
-              <span className="text-base leading-none">{l.icon}</span>
+              <span
+                className={`grid h-7 w-7 place-items-center rounded-lg text-sm leading-none ${
+                  active(l.href) ? "bg-gradient-to-br from-tab-500 to-aqua-500 text-white shadow-glow" : ""
+                }`}
+              >
+                {l.icon}
+              </span>
               {l.label}
             </Link>
           ))}

@@ -8,18 +8,77 @@
 
 html,
 body {
-  background: #07090c;
-  color: #e4e4e7;
+  background: #06050c;
+  color: #e7e5f0;
   -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background-image: radial-gradient(60rem 30rem at 50% -10rem, rgba(163, 230, 53, 0.08), transparent);
   min-height: 100vh;
+  background-image:
+    radial-gradient(48rem 28rem at 15% -8rem, rgba(139, 92, 246, 0.18), transparent 70%),
+    radial-gradient(40rem 26rem at 95% 0rem, rgba(34, 211, 238, 0.1), transparent 70%);
+  background-attachment: fixed;
+}
+
+/* faint grid behind everything */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+}
+
+@layer components {
+  .text-gradient {
+    @apply bg-gradient-to-r from-tab-300 via-tab-400 to-aqua-300 bg-clip-text text-transparent;
+  }
+  .text-gradient-animated {
+    background-image: linear-gradient(90deg, #c4b5fd, #a78bfa, #67e8f9, #a78bfa, #c4b5fd);
+    background-size: 200% auto;
+    @apply animate-shimmer bg-clip-text text-transparent;
+  }
+  .glass {
+    @apply border border-white/[0.07] bg-white/[0.035] shadow-card backdrop-blur-xl;
+  }
+  .ring-gradient {
+    position: relative;
+  }
+  .ring-gradient::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, rgba(167, 139, 250, 0.6), rgba(34, 211, 238, 0.35), transparent 60%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
+
+select option {
+  background: #141123;
 }
 
 input[type="number"]::-webkit-inner-spin-button,
 input[type="number"]::-webkit-outer-spin-button {
   -webkit-appearance: none;
   margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
