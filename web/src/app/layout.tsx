@@ -7,6 +7,7 @@ import "./globals.css";
 import { Providers } from "./providers";
 import { Nav } from "@/components/Nav";
 import { XLink } from "@/components/XLink";
+import { OfficialCA } from "@/components/OfficialCA";
 
 const SITE_URL = "https://www.tabbcredit.com";
 const DESCRIPTION =
@@ -48,7 +49,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <span>Tabb · revenue-backed credit for AI agents</span>
               <XLink label />
             </span>
-            <span>Internal security review only — not an independent audit. Experimental software, not financial advice.</span>
+            <span className="flex flex-col items-end gap-2">
+              <OfficialCA compact />
+              <span>Internal security review only — not an independent audit. Experimental software, not financial advice.</span>
+            </span>
           </footer>
         </Providers>
       </body>
