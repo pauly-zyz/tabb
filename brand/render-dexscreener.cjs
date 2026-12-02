@@ -15,27 +15,27 @@ const font = (rel) => "data:font/woff2;base64," + fs.readFileSync(path.join(FONT
 const inter = font("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2");
 const grotesk = font("@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2");
 
-// Tabb mark; the loop arrow group rotates around its centre (42,41) with --spin.
+// Tabb mark: obsidian tile + gradient t·b monogram. `.comet` is a short bright segment that travels along the stroke.
+const MONO = "M15.5 26.5h13.5M29 14.5v24a9.75 9.75 0 1 0 9.75-9.75H35.5";
 const MARK = (size) => `
 <svg width="${size}" height="${size}" viewBox="0 0 64 64">
   <defs>
-    <linearGradient id="g" x1="6" y1="4" x2="60" y2="62" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#a78bfa"/><stop offset="0.55" stop-color="#7c3aed"/><stop offset="1" stop-color="#22d3ee"/>
+    <linearGradient id="s" x1="16" y1="12" x2="50" y2="50" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f3e8ff"/><stop offset=".42" stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/>
     </linearGradient>
-    <linearGradient id="s" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#fff" stop-opacity="0.35"/><stop offset="0.5" stop-color="#fff" stop-opacity="0"/>
+    <linearGradient id="b" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#c4b5fd" stop-opacity=".95"/><stop offset=".5" stop-color="#7c3aed" stop-opacity=".2"/><stop offset="1" stop-color="#22d3ee" stop-opacity=".85"/>
     </linearGradient>
+    <radialGradient id="g" cx="30" cy="16" r="44" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7c3aed" stop-opacity=".42"/><stop offset=".6" stop-color="#7c3aed" stop-opacity=".06"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="cg" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.2"/></filter>
   </defs>
-  <rect x="2" y="2" width="60" height="60" rx="18" fill="url(#g)"/>
-  <rect x="2" y="2" width="60" height="60" rx="18" fill="url(#s)"/>
-  <path d="M21 15h18a4 4 0 0 1 4 4v28.5l-3.5-2.5-3.5 2.5-3.5-2.5-3.5 2.5-3.5-2.5-3.5 2.5-3.5-2.5V19a4 4 0 0 1 4-4Z" fill="#fff"/>
-  <rect x="23" y="22" width="14" height="3" rx="1.5" fill="#7c3aed"/>
-  <rect x="23" y="29" width="9" height="3" rx="1.5" fill="#a78bfa"/>
-  <circle cx="42" cy="41" r="10.5" fill="#06050c"/>
-  <g class="spin" style="transform-origin:42px 41px">
-    <path d="M48.2 41a6.2 6.2 0 1 1-6.2-6.2" fill="none" stroke="#67e8f9" stroke-width="2.8" stroke-linecap="round"/>
-    <path d="M39.6 31.9 42.6 34.8 39.6 37.7" fill="none" stroke="#67e8f9" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-  </g>
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="#0d0b1a"/>
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#g)"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="16.5" fill="none" stroke="url(#b)"/>
+  <path d="${MONO}" stroke="url(#s)" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path class="comet" d="${MONO}" pathLength="100" stroke="#ffffff" stroke-opacity=".85" stroke-width="3" stroke-linecap="round" fill="none" stroke-dasharray="9 91" filter="url(#cg)"/>
 </svg>`;
 
 const BASE_CSS = `
@@ -66,7 +66,7 @@ window.render = (t) => {
   document.querySelector(".b2").style.transform = \`translate(\${Math.cos(a)*-6}%, \${Math.sin(a)*-5}%)\`;
   document.querySelector(".halo").style.opacity = (0.75 + 0.25*Math.sin(a)).toFixed(3);
   document.querySelector(".halo").style.transform = \`scale(\${1 + 0.05*Math.sin(a)})\`;
-  document.querySelector(".spin").style.transform = \`rotate(\${t*360}deg)\`;
+  document.querySelector(".comet").style.strokeDashoffset = (100 - t * 100).toFixed(2);
   document.querySelector(".mark").style.transform = \`translateY(\${Math.sin(a)*-4}px)\`;
 };
 </script></body></html>`;
@@ -87,7 +87,7 @@ const BANNER_HTML = `<!doctype html><html><head><style>${BASE_CSS}
   <div class="blob b2" style="width:560px;height:560px;right:-140px;top:-160px;background:rgba(6,182,212,.32)"></div>
   <div class="blob b3" style="width:640px;height:420px;left:520px;bottom:-330px;background:rgba(192,38,211,.28)"></div>
   <div class="content">
-    <div class="brand"><div class="mark">${MARK(170)}</div><div class="word">tab<span class="shine wb">b</span></div></div>
+    <div class="brand"><div class="mark">${MARK(170)}</div><div class="word">tabb</div></div>
     <div class="divider"></div>
     <div class="copy">
       <div class="l1">Put it on the tab.</div>
@@ -104,8 +104,7 @@ window.render = (t) => {
   document.querySelector(".b3").style.transform = \`translate(\${Math.sin(a)*-50}px, \${Math.cos(a)*-20}px)\`;
   const pos = (t * 200).toFixed(2) + "% 50%";
   document.querySelector(".sl").style.backgroundPosition = pos;
-  document.querySelector(".wb").style.backgroundPosition = pos;
-  document.querySelector(".spin").style.transform = \`rotate(\${t*360}deg)\`;
+  document.querySelector(".comet").style.strokeDashoffset = (100 - t * 100).toFixed(2);
 };
 </script></body></html>`;
 
