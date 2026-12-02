@@ -100,10 +100,3 @@ export function selectNetwork(chainId: number) {
 /** Official social links. */
 export const SOCIAL = { x: "https://x.com/Tabbcredit", xHandle: "@Tabbcredit" } as const;
 
-/** Official $TABB token (verified on-chain 2026-11-30: name "Tabb", symbol "TABB", 18 decimals, on Elysium). */
-export const OFFICIAL_TOKEN = {
-  address: "0x1e39bcB4Af2CbfB8BC41DED519448b95A3B9d632",
-  symbol: "TABB",
-  network: "Elysium",
-  chainId: 99901,
-} as const;
